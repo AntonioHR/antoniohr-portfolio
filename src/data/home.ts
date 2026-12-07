@@ -1,56 +1,57 @@
-import { yearsOfExperience, type IconLink } from '@terrazzo/portfolio'
+import type { IconLink } from '@terrazzo/portfolio'
 import { LINKS, SITE } from '../config.ts'
-import { ROLES } from './work.ts'
 
 export const IDENTITY = {
-  eyebrow: 'Engineer in Lisbon',
+  eyebrow: 'Game developer', // TODO: add your city, e.g. 'Game developer in Recife'
   name: SITE.title,
   statement:
-    'I build calm, fast web products: design systems, data-heavy dashboards, and the small tools that keep teams shipping.',
+    "I'm a Unity developer who builds gameplay, shaders, and editor tools, and I'm there for my team so their vision makes it onto the screen.",
   primary: { label: 'See the work', href: '/work/' },
   secondary: { label: 'About me', href: '/about/' },
-  location: { label: 'Based in Lisbon, Portugal', href: '/about/#place' },
+  location: { label: 'Based in TODO', href: '/about/#place' }, // TODO: your location
   meta: [
-    { label: 'Experience', value: `${yearsOfExperience(ROLES)} years` },
-    { label: 'Focus', value: 'Web / Design systems' },
-    { label: 'Based', value: 'Lisbon, PT' },
+    // Hardcoded so the number doesn't depend on the placeholder role dates in work.ts.
+    { label: 'Experience', value: '10+ years' },
+    { label: 'Focus', value: 'Unity / Tools / Shaders' },
+    { label: 'Based', value: 'TODO' },
   ],
 }
 
 export const NOW = {
-  role: 'Senior Product Engineer · Northwind Labs',
+  role: 'Game Developer · Point N Sheep',
   building:
-    'A design system and component library shared by four product teams.',
-  exploring: ['Design tokens', 'Edge rendering', 'Local-first apps'],
-  updated: 'October 2026',
+    'Laser Guy, an anti-shooter action-puzzle game, heading to Steam in March 2027.',
+  exploring: ['Dynamic music', 'Editor tooling', 'Shaders'], // TODO: swap in what you're actually exploring
+  updated: 'December 2026',
 }
 
 export const FEATURED = {
-  name: 'Lumen',
+  name: 'Bloodless',
   description:
-    'A small habit tracker that works offline and syncs when you are back online. No account, no tracking.',
-  tags: ['Local-first', 'PWA', 'IndexedDB', 'Open source'],
-  caption: 'Side project, open source',
-  href: 'https://example.com',
+    'A stylish retro action game with parry-based combat that rewards patience and precision. Shipped on Steam, Switch, and Android.',
+  tags: ['Parry combat', 'Pixel art', 'Roguelike mode', 'Award-winning'],
+  caption: 'Best Brazilian Game, BIG Festival 2023',
+  href: 'https://example.com', // TODO: Steam page
   external: true,
 }
 
 export const BUILDING = {
-  status: 'Exploring',
-  title: 'Design system experiments',
+  status: 'Ongoing',
+  title: 'Game jam projects',
   summary:
-    'Tokens, components, and docs that stay in sync with the code they describe.',
-  tags: ['Tokens', 'Components', 'Docs', 'Accessibility'],
+    'Fast prototypes built under time pressure, including the 2020 GMTK Jam entry that grew into Laser Guy.',
+  tags: ['Game jams', 'Prototyping', 'Fast iteration'],
   href: '/experiments/',
 }
 
 export const SELECTED_WORK = {
   title: 'Selected work',
+  // Icons are unchanged from the template; only the labels are new.
   themes: [
-    { label: 'Design Systems', icon: 'layers' },
-    { label: 'Web Apps', icon: 'network' },
-    { label: 'Dashboards', icon: 'chart' },
-    { label: 'Developer Tools', icon: 'terminal' },
+    { label: 'Shaders & Visuals', icon: 'layers' },
+    { label: 'Gameplay Systems', icon: 'network' },
+    { label: 'Game Design', icon: 'chart' },
+    { label: 'Editor Tools', icon: 'terminal' },
   ] as const,
   href: '/work/',
   action: 'View work',
@@ -58,41 +59,36 @@ export const SELECTED_WORK = {
 
 /** Names match brand icons in packages/ui/brands.ts; others get a monogram. */
 export const STACK = [
-  { name: 'TypeScript', useCases: ['Product apps', 'Typed APIs', 'Tooling'] },
-  { name: 'React', useCases: ['Interfaces', 'Design systems'] },
-  { name: 'Node.js', useCases: ['APIs', 'Build scripts', 'Automation'] },
-  { name: 'Python', useCases: ['Data work', 'Scripts'] },
-  { name: 'PostgreSQL', useCases: ['Product data', 'Analytics'] },
-  { name: 'Docker', useCases: ['Local dev', 'Deploys'] },
-  { name: 'Figma', useCases: ['Design', 'Prototypes', 'Handoff'] },
-  { name: 'Astro', useCases: ['Content sites', 'Docs', 'This site'] },
+  {
+    name: 'Unity',
+    useCases: ['Gameplay', 'Editor tools', 'Shipped on 4 platforms'],
+  },
+  { name: 'C#', useCases: ['Game systems', 'Tooling', 'Architecture'] },
+  { name: 'C++', useCases: ['Native code', 'Performance'] },
+  { name: 'Shaders', useCases: ['2D lighting', 'Palettes', 'Reflections'] },
+  { name: 'FMOD', useCases: ['Dynamic music', 'Audio setup'] },
+  { name: 'Astro', useCases: ['This site'] },
 ]
 
 export const TOOLS = {
   title: 'Current rotation',
-  description: 'Apps I keep open for design, planning, and writing.',
-  tools: ['Figma', 'Linear', 'Notion', 'Raycast'],
+  description: 'Apps I keep open for building, planning, and writing.',
+  tools: ['Unity', 'FMOD', 'TickTick'], // TODO: confirm, and add your editor/IDE, art tools, etc.
 }
 
 export const LIFE = {
   title: 'Life outside code',
   interests: [
-    {
-      label: 'Photography',
-      href: LINKS.instagram,
-      external: true,
-      icon: 'camera',
-    },
-    { label: 'Travel', href: LINKS.instagram, external: true, icon: 'compass' },
-    { label: 'Design', href: LINKS.dribbble, external: true, icon: 'triangle' },
-    { label: 'Open Source', href: LINKS.github, external: true, icon: 'spark' },
+    { label: 'Game Jams', href: '/experiments/', icon: 'spark' },
+    { label: 'Tabletop RPGs', href: '/about/', icon: 'compass' }, // TODO: keep or remove
+    { label: 'Game Design', href: '/work/', icon: 'triangle' },
   ] satisfies IconLink[],
-  caption: 'Photography and long walks when I am away from the keyboard.',
+  caption: 'Weekend game jams, and running tabletop RPG campaigns as a GM.',
 }
 
 export const CONTACT = {
   href: LINKS.email,
-  heading: 'Have an interesting problem?',
-  subheading: "Let's build something.",
+  heading: 'Have an interesting project?',
+  subheading: "Let's make a game.",
   action: 'Get in touch',
 }

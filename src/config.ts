@@ -6,20 +6,21 @@
 
 export const SITE = {
   /** Your name; used as the site title. */
-  title: 'Alex Morgan',
+  title: 'Antonio Harger',
   description:
-    'Product engineer in Lisbon. Design systems, web apps, and small tools that ship.',
+    'Passionate game developer with a versatile skillset and 8 years of industry experience. I have made some award-winning indie games with my friends, and now I\'m looking for even greater challenges.',
   /** Default author on posts and in feeds. */
-  author: 'Alex Morgan',
-  jobTitle: 'Product Engineer',
+  author: 'Antonio Harger',
+  jobTitle: 'Game Developer',
   /** Letter in the header badge. */
   monogram: 'A',
   /** Letters on generated share images. */
-  ogMonogram: 'AM',
+  ogMonogram: 'AHR',
   lang: 'en',
   /** "Source" link in the footer; empty string hides it. */
-  sourceUrl: 'https://github.com/trivedi-vatsal/astro-terrazzo',
+  sourceUrl: '',
 }
+
 
 export const LINKS = {
   email: 'mailto:hello@example.com',
@@ -27,8 +28,6 @@ export const LINKS = {
   linkedin: 'https://linkedin.com',
   instagram: 'https://instagram.com',
   dribbble: 'https://dribbble.com',
-  behance: 'https://behance.net',
-  devto: 'https://dev.to',
 }
 
 /** Shown in the footer and as `sameAs` in structured data. */
