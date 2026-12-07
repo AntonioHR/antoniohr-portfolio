@@ -1,5 +1,6 @@
 import type { IconLink } from '@terrazzo/portfolio'
 import { LINKS, SITE } from '../config.ts'
+import { withBase } from '@terrazzo/ui'
 
 export const IDENTITY = {
   eyebrow: 'Game developer', // TODO: add your city, e.g. 'Game developer in Recife'
@@ -8,30 +9,33 @@ export const IDENTITY = {
     "I'm a Unity developer who builds gameplay, shaders, and editor tools, and I'm there for my team so their vision makes it onto the screen.",
   primary: { label: 'See the work', href: '/work/' },
   secondary: { label: 'About me', href: '/about/' },
-  location: { label: 'Based in TODO', href: '/about/#place' }, // TODO: your location
+  location: { label: 'Based in Recife, Brazil', href: '/about/' }, // TODO: your location
   meta: [
     // Hardcoded so the number doesn't depend on the placeholder role dates in work.ts.
-    { label: 'Experience', value: '10+ years' },
+    { label: 'Experience', value: '8+ years' },
     { label: 'Focus', value: 'Unity / Tools / Shaders' },
-    { label: 'Based', value: 'TODO' },
+    { label: 'Based', value: 'Recife, Brazil' },
   ],
 }
 
 export const NOW = {
   role: 'Game Developer · Point N Sheep',
+  href: 'https://store.steampowered.com/app/3656610/Laser_Guy/',
   building:
     'Laser Guy, an anti-shooter action-puzzle game, heading to Steam in March 2027.',
-  exploring: ['Dynamic music', 'Editor tooling', 'Shaders'], // TODO: swap in what you're actually exploring
+  exploring: ['Fmod Dynamic music', 'Dependency Injection', 'Zenject/Extenject'], // TODO: swap in what you're actually exploring
   updated: 'December 2026',
+  video: withBase("laserGuy_gameplay.mp4")
 }
 
 export const FEATURED = {
   name: 'Bloodless',
   description:
-    'A stylish retro action game with parry-based combat that rewards patience and precision. Shipped on Steam, Switch, and Android.',
-  tags: ['Parry combat', 'Pixel art', 'Roguelike mode', 'Award-winning'],
-  caption: 'Best Brazilian Game, BIG Festival 2023',
-  href: 'https://example.com', // TODO: Steam page
+    'My dream game I already made with my friends! I was the only programmer in the team and it features snappy combat, a gripping narrative and unique visuals',
+  tags: ['Indie', 'Shaders', 'Game Design'],
+  caption: "Best Brazilian Game of BIG Festival 2023, New Frame Plus best pixel-art animation of 2024 selection",
+  href: 'https://store.steampowered.com/app/1592490/Bloodless/',
+  video: 'bloodless-combat.mp4',
   external: true,
 }
 
@@ -77,13 +81,17 @@ export const TOOLS = {
 }
 
 export const LIFE = {
-  title: 'Life outside code',
+  title: 'My interests',
   interests: [
-    { label: 'Game Jams', href: '/experiments/', icon: 'spark' },
-    { label: 'Tabletop RPGs', href: '/about/', icon: 'compass' }, // TODO: keep or remove
-    { label: 'Game Design', href: '/work/', icon: 'triangle' },
+    { label: 'Tabletop RPGs', href: '/about/', icon: 'triangle' },
+    { label: 'Magic: The Gathering', href: '/about/', icon: 'triangle' },
+    { label: 'LGBT Rights', href: '/about/', icon: 'triangle' },
+    { label: 'Circus and Aerials', href: '/about/', icon: 'triangle' },
+    { label: 'Experimental Pop', href: '/about/', icon: 'triangle' },
+    { label: 'Science Fiction', href: '/about/', icon: 'triangle' },
+    { label: 'Media Analysis', href: '/about/', icon: 'triangle' },
   ] satisfies IconLink[],
-  caption: 'Weekend game jams, and running tabletop RPG campaigns as a GM.',
+  caption: "I'm a huge nerd, and I try to apply that to my non-nerd interests too 😁",
 }
 
 export const CONTACT = {

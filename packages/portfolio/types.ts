@@ -14,9 +14,11 @@ export type Identity = {
 
 export type Now = {
   role: string
+  href: string
   building: string
   exploring: string[]
   updated: string
+  video: string
 }
 
 export type Featured = {
@@ -25,6 +27,8 @@ export type Featured = {
   tags: string[]
   caption: string
   href: string
+  art?: string | null
+  video?: string
   external?: boolean
 }
 

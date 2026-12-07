@@ -1,17 +1,18 @@
 ---
 import BentoTile from './BentoTile.astro'
+import { withBase } from '@terrazzo/ui'
 import type { Featured } from '../types.ts'
 
 type Props = Featured
 
-const { name, description, tags, caption, href, external = false } = Astro.props
+const { name, description, tags, caption, href, external = false, art = null, video=null } = Astro.props
 ---
 
 <BentoTile
   tile="featured"
   href={href}
   external={external}
-  class="featured-tile order-3 col-span-1 sm:col-span-2 lg:col-span-7"
+  class="featured-tile order-3 col-span-1 sm:col-span-2 lg:col-span-8 xl:col-span-9"
   delay={100}
   label={`Featured project: ${name}${external ? ' (opens in a new tab)' : ''}`}
 >
@@ -36,161 +37,17 @@ const { name, description, tags, caption, href, external = false } = Astro.props
         {caption}
       </span>
     </div>
-
     <div class="featured-visual bento-wake bento-wake-fade" aria-hidden="true">
-      <svg class="featured-svg" viewBox="0 0 280 220" fill="none">
-        <rect
-          x="8"
-          y="8"
-          width="264"
-          height="204"
-          rx="14"
-          class="stroke-border fill-secondary/40"
-          stroke-width="1"
-        ></rect>
-        <rect
-          x="8"
-          y="8"
-          width="264"
-          height="28"
-          rx="14"
-          class="fill-card stroke-border"
-          stroke-width="1"
-        ></rect>
-        <rect x="8" y="22" width="264" height="14" class="fill-card"></rect>
-        <circle
-          cx="24"
-          cy="22"
-          r="3.5"
-          class="fill-muted-foreground/40"
-        ></circle>
-        <circle
-          cx="36"
-          cy="22"
-          r="3.5"
-          class="fill-muted-foreground/40"
-        ></circle>
-        <circle
-          cx="48"
-          cy="22"
-          r="3.5"
-          class="fill-muted-foreground/40"
-        ></circle>
-        <rect
-          x="64"
-          y="16"
-          width="140"
-          height="12"
-          rx="6"
-          class="fill-secondary"
-        ></rect>
-
-        <rect
-          x="24"
-          y="52"
-          width="110"
-          height="64"
-          rx="8"
-          class="anim-node stroke-foreground/20 fill-card"
-          stroke-width="1"
-        ></rect>
-        <rect
-          x="36"
-          y="64"
-          width="48"
-          height="6"
-          rx="2"
-          class="fill-primary/70"
-        ></rect>
-        <rect
-          x="36"
-          y="78"
-          width="76"
-          height="4"
-          rx="2"
-          class="fill-muted-foreground/25"
-        ></rect>
-        <rect
-          x="36"
-          y="88"
-          width="60"
-          height="4"
-          rx="2"
-          class="fill-muted-foreground/15"
-        ></rect>
-        <circle
-          cx="118"
-          cy="100"
-          r="4"
-          class="anim-signal fill-primary"
-        ></circle>
-
-        <rect
-          x="146"
-          y="52"
-          width="110"
-          height="64"
-          rx="8"
-          class="anim-node anim-node-delay-1 stroke-primary/40 fill-card"
-          stroke-width="1.5"
-        ></rect>
-        <rect
-          x="158"
-          y="64"
-          width="54"
-          height="6"
-          rx="2"
-          class="fill-primary"
-        ></rect>
-        <path
-          d="M158 86 H238 M158 96 H220"
-          class="anim-dash stroke-foreground/20"
-          stroke-width="2"
-          stroke-linecap="round"
-        ></path>
-
-        <rect
-          x="24"
-          y="132"
-          width="232"
-          height="60"
-          rx="8"
-          class="anim-node anim-node-delay-2 stroke-foreground/15 fill-card"
-          stroke-width="1"
-        ></rect>
-        <rect
-          x="36"
-          y="146"
-          width="36"
-          height="6"
-          rx="2"
-          class="fill-primary/50"
-        ></rect>
-        <rect
-          x="80"
-          y="146"
-          width="72"
-          height="6"
-          rx="2"
-          class="fill-muted-foreground/20"
-        ></rect>
-        <rect
-          x="36"
-          y="164"
-          width="200"
-          height="4"
-          rx="2"
-          class="fill-muted-foreground/15"
-        ></rect>
-        <rect
-          x="36"
-          y="174"
-          width="148"
-          height="4"
-          rx="2"
-          class="fill-muted-foreground/10"
-        ></rect>
-      </svg>
+      {video == null? null : 
+      <video
+        class="featured-video"
+        src={withBase(video)}
+        autoplay
+        muted
+        loop
+        playsinline
+        disablepictureinpicture
+      />}
     </div>
   </div>
 </BentoTile>
@@ -213,9 +70,20 @@ const { name, description, tags, caption, href, external = false } = Astro.props
   }
   .featured-visual {
     display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 28px 28px 0;
+    position: relative;
+    overflow: hidden;       /* crops whatever falls outside the cell */
+    min-height: 220px;      /* keeps the cell from collapsing if the copy column is short */
+    mask-image: linear-gradient(to right, transparent 0, #000 35%);
+  }
+  .featured-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* fills the area, keeps aspect ratio, crops the overflow */
+    object-position: center;
+    transform: scale(var(--video-zoom, 1));
+    transform-origin: center;
   }
   .featured-svg {
     width: 100%;
@@ -270,6 +138,9 @@ const { name, description, tags, caption, href, external = false } = Astro.props
       align-items: stretch;
     }
     .featured-visual {
+      display: flex;
+    }
+    .featured-video {
       display: flex;
     }
   }

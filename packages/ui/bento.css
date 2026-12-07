@@ -211,15 +211,15 @@
 
   .portrait-frame {
     border-radius: 7.5rem 7.5rem 1.5rem 1.5rem;
-    background: hsl(32 28% 88%);
-    border: 1px solid hsl(32 18% 74%);
+    background: hsl(304, 79%, 81%);
+    border: 1px solid hsl(302, 92%, 75%);
     padding: 1.25rem 1.25rem 0;
     overflow: hidden;
   }
 
   .dark .portrait-frame {
-    background: hsl(32 22% 84%);
-    border-color: hsl(32 16% 68%);
+    background: hsl(0, 79%, 23%);
+    border-color: hsl(359 90% 40%);
     box-shadow: 0 24px 48px -32px hsl(0 0% 0% / 0.55);
   }
 
