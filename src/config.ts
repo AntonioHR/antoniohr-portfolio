@@ -40,8 +40,8 @@ export const SOCIALS = [
 export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Work', href: '/work/' },
-  { label: 'Experiments', href: '/experiments/' },
-  { label: 'Journal', href: '/blog/' },
+  // { label: 'Experiments', href: '/experiments/' },
+  // { label: 'Journal', href: '/blog/' },
 ]
 
 export const PAGES = {
