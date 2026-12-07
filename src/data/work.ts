@@ -61,6 +61,7 @@ export const ROLES: Role[] = [
       },
     ],
     skills: ['Unity', 'C#', 'Unity Gaming Services'],
+    collapsed: true,
   },
   {
     company: 'BBTV Interactive',
@@ -82,6 +83,7 @@ export const ROLES: Role[] = [
       },
     ],
     skills: ['Unity', 'C#', 'Addressables', 'Mobile'],
+    collapsed: true,
   },
   {
     company: 'Manifesto Games',
