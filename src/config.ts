@@ -23,44 +23,41 @@ export const SITE = {
 
 
 export const LINKS = {
-  email: 'mailto:hello@example.com',
-  github: 'https://github.com',
-  linkedin: 'https://linkedin.com',
-  instagram: 'https://instagram.com',
-  dribbble: 'https://dribbble.com',
+  email: 'mailto:antonio.harger@gmail.com',
+  github: 'https://github.com/AntonioHR/',
+  linkedin: 'https://www.linkedin.com/in/antonioharger/',
 }
 
 /** Shown in the footer and as `sameAs` in structured data. */
 export const SOCIALS = [
   { label: 'GitHub', href: LINKS.github },
   { label: 'LinkedIn', href: LINKS.linkedin },
-  { label: 'Instagram', href: LINKS.instagram },
 ]
 
 export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Work', href: '/work/' },
-  { label: 'Experiments', href: '/experiments/' },
-  { label: 'Journal', href: '/blog/' },
+  // { label: 'Experiments', href: '/experiments/' },
+  // { label: 'Journal', href: '/blog/' },
 ]
 
 export const PAGES = {
   about: {
     title: 'About',
     description:
-      'Product engineer in Lisbon. Bio, stack, and life outside code.',
+      'Game Developer in Recife.',
   },
   work: {
     title: 'Work',
     description:
-      'I build design systems and the web apps that use them, and lead projects from the first sketch to the production release.',
+      'Check out my work history and cool stuff I did',
   },
-  experiments: {
-    title: 'Experiments',
-    description: 'Side projects, tools, and design studies.',
-  },
-  blog: {
-    title: 'Journal',
-    description: 'Notes on design systems, the web, and building things.',
-  },
+  // experiments: {
+  //   title: 'Experiments',
+  //   description: 'Side projects, tools, and design studies.',
+  // },
+  // blog: {
+  //   title: 'Journal',
+  //   description: 'Notes on design systems, the web, and building things.',
+  // },
 }
